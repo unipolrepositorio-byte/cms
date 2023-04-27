@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  strapi:
+    build: .
+    mem_limit: 512m
+    image: my-strapi-instance
+    container_name: strapi
+    volumes:
+      - ./:/app
+    environment:
+      DATABASE_HOST: mongo
+      DATABASE_PORT: 27017
+      DATABASE_NAME: strapi
+      DATABASE_USERNAME: strapi
+      DATABASE_PASSWORD: strapi
+    ports:
+      - '1337:1337'
+    depends_on:
+      - mongo
+  mongo:
+    image: mongo:4.4
+    mem_limit: 512m
+    container_name: mongo
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: strapi
+      MONGO_INITDB_ROOT_PASSWORD: strapi
+    volumes:
+      - mongo-data:/data/db
+
+volumes:
+  mongo-data:
