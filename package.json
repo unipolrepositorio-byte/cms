@@ -1,5 +1,5 @@
 {
-  "name": "strapiapoc",
+  "name": "strapi-cms",
   "private": true,
   "version": "0.1.0",
   "description": "A Strapi application",
@@ -9,17 +9,18 @@
     "build": "strapi build",
     "strapi": "strapi"
   },
+  "devDependencies": {},
   "dependencies": {
-    "@strapi/plugin-i18n": "4.9.2",
-    "@strapi/plugin-users-permissions": "4.9.2",
-    "@strapi/strapi": "4.9.2",
-    "better-sqlite3": "8.0.1"
+    "@strapi/strapi": "4.10.1",
+    "@strapi/plugin-users-permissions": "4.10.1",
+    "@strapi/plugin-i18n": "4.10.1",
+    "pg": "8.8.0"
   },
   "author": {
     "name": "A Strapi developer"
   },
   "strapi": {
-    "uuid": "494f718d-cbc4-46d4-8aa1-688fb075c072"
+    "uuid": "118fe030-cb34-463b-a753-3e8c3c901fa3"
   },
   "engines": {
     "node": ">=14.19.1 <=18.x.x",
