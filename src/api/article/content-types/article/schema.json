@@ -1,0 +1,55 @@
+{
+  "kind": "collectionType",
+  "collectionName": "articles",
+  "info": {
+    "singularName": "article",
+    "pluralName": "articles",
+    "displayName": "Article",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "date": {
+      "type": "date"
+    },
+    "brief": {
+      "type": "richtext"
+    },
+    "pdf": {
+      "type": "string"
+    },
+    "images": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::image.image",
+      "mappedBy": "article"
+    },
+    "tables": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::table.table",
+      "mappedBy": "article"
+    },
+    "autors": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::autor.autor",
+      "inversedBy": "articles"
+    },
+    "completeText": {
+      "type": "richtext"
+    },
+    "bibliographies": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::bibliography.bibliography",
+      "mappedBy": "article"
+    }
+  }
+}

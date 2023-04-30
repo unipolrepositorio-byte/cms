@@ -1,0 +1,61 @@
+{
+  "kind": "collectionType",
+  "collectionName": "bibliographies",
+  "info": {
+    "singularName": "bibliography",
+    "pluralName": "bibliographies",
+    "displayName": "Bibliography",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "publicationType": {
+      "type": "string"
+    },
+    "authorLastName": {
+      "type": "string"
+    },
+    "authorInitials": {
+      "type": "string"
+    },
+    "publicationYear": {
+      "type": "integer"
+    },
+    "publicationTitle": {
+      "type": "text"
+    },
+    "volume": {
+      "type": "string"
+    },
+    "issue": {
+      "type": "string"
+    },
+    "pages": {
+      "type": "string"
+    },
+    "editorInitials": {
+      "type": "string"
+    },
+    "editorLastName": {
+      "type": "string"
+    },
+    "publicationPlace": {
+      "type": "string"
+    },
+    "publisher": {
+      "type": "text"
+    },
+    "electronicAddress": {
+      "type": "text"
+    },
+    "article": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::article.article",
+      "inversedBy": "bibliographies"
+    }
+  }
+}
