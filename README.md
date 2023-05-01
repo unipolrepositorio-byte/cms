@@ -54,4 +54,10 @@ Feel free to check out the [Strapi GitHub repository](https://github.com/strapi/
 
 ---
 
+To test in local you need to run the command intro de postgresSQL 
+
+```
+docker-compose up -d
+```
+
 <sub>🤫 Psst! [Strapi is hiring](https://strapi.io/careers).</sub>
