@@ -1,5 +1,4 @@
 module.exports = ({ env }) => ({
-  url: '/content',
   auth: {
     secret: env('ADMIN_JWT_SECRET'),
   },
