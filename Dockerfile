@@ -8,7 +8,7 @@ COPY ./package.json ./
 COPY ./yarn.lock ./
 
 RUN yarn install
-
+RUN mkdir -p /app/public/uploads
 COPY . .
 
 EXPOSE 1337
