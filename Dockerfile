@@ -3,7 +3,7 @@ FROM node:14-alpine
 
 
 WORKDIR /app
-COPY public /app/public
+RUN mkdir ./public
 COPY ./package.json ./
 COPY ./yarn.lock ./
 
