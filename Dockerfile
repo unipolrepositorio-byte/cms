@@ -1,18 +1,25 @@
-# Use una imagen base de Node.js
-FROM node:14-alpine
-
+FROM node:16-alpine as build
+# Installing libvips-dev for sharp Compatibility
+RUN apk update && apk add --no-cache build-base gcc autoconf automake zlib-dev libpng-dev vips-dev > /dev/null 2>&1
 ARG NODE_ENV=production
 ENV NODE_ENV=${NODE_ENV}
+WORKDIR /opt/
+COPY ./package.json ./yarn.lock ./
+ENV PATH /opt/node_modules/.bin:$PATH
+RUN yarn config set network-timeout 600000 -g && yarn install --production
+WORKDIR /opt/app
+COPY ./ .
+RUN yarn build
+FROM node:16-alpine
+RUN apk add --no-cache vips-dev
 
-WORKDIR /app
-COPY public /app/public
-COPY ./package.json ./
-COPY ./yarn.lock ./
-RUN yarn install
-RUN mkdir -p /app/public/uploads
-COPY . .
-
+FROM node:16-alpine
+RUN apk add --no-cache vips-dev
+ARG NODE_ENV=production
+ENV NODE_ENV=${NODE_ENV}
+WORKDIR /opt/app
+COPY --from=build /opt/node_modules ./node_modules
+ENV PATH /opt/node_modules/.bin:$PATH
+COPY --from=build /opt/app ./
 EXPOSE 1337
-
-
-CMD ["yarn", "develop"]
+CMD ["yarn", "start"]
