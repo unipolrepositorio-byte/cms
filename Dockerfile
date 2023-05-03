@@ -8,7 +8,6 @@ WORKDIR /app
 COPY public /app/public
 COPY ./package.json ./
 COPY ./yarn.lock ./
-
 RUN yarn install
 RUN mkdir -p /app/public/uploads
 COPY . .
