@@ -20,7 +20,7 @@ pipeline {
             steps {
                 script {
                     env.GIT_COMMIT_HASH = sh(script: "git rev-parse --short HEAD", returnStdout: true).trim()
-                    sh "docker build --build-arg NODE_ENV=production -t ${DOCKER_HUB_USERNAME}/${DOCKER_HUB_REPO}:${env.GIT_COMMIT_HASH} ."
+                    sh "docker build --build-arg HOST=revista.repositoriounipol.com -t ${DOCKER_HUB_USERNAME}/${DOCKER_HUB_REPO}:${env.GIT_COMMIT_HASH} ."
                 }
             }
         }
