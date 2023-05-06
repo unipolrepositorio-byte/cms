@@ -50,6 +50,12 @@
       "relation": "oneToMany",
       "target": "api::bibliography.bibliography",
       "mappedBy": "article"
+    },
+    "volume": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::volume.volume",
+      "inversedBy": "articles"
     }
   }
 }
