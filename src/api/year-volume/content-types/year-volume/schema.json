@@ -1,0 +1,24 @@
+{
+  "kind": "collectionType",
+  "collectionName": "year_volumes",
+  "info": {
+    "singularName": "year-volume",
+    "pluralName": "year-volumes",
+    "displayName": "Year-Volume"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "year": {
+      "type": "integer"
+    },
+    "volumes": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::volume.volume",
+      "mappedBy": "year_volume"
+    }
+  }
+}

@@ -33,6 +33,12 @@
       "relation": "oneToMany",
       "target": "api::article.article",
       "mappedBy": "volume"
+    },
+    "year_volume": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::year-volume.year-volume",
+      "inversedBy": "volumes"
     }
   }
 }
