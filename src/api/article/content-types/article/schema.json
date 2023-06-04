@@ -21,9 +21,6 @@
     "brief": {
       "type": "richtext"
     },
-    "pdf": {
-      "type": "string"
-    },
     "images": {
       "type": "relation",
       "relation": "oneToMany",
@@ -62,6 +59,13 @@
       "relation": "oneToMany",
       "target": "api::menu.menu",
       "mappedBy": "article"
+    },
+    "pdf": {
+      "allowedTypes": [
+        "files"
+      ],
+      "type": "media",
+      "multiple": true
     }
   }
 }
