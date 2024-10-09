@@ -12,7 +12,7 @@ module.exports = [
   {
     name: "strapi::cors",
     config: {
-      origin: ["https://beta.repositoriounipol.com"],
+      origin: ["https://revista.repositoriounipol.com"],
     },
   },
 ];
