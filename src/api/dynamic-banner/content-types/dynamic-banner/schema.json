@@ -1,0 +1,30 @@
+{
+  "kind": "collectionType",
+  "collectionName": "dynamic_banners",
+  "info": {
+    "singularName": "dynamic-banner",
+    "pluralName": "dynamic-banners",
+    "displayName": "dynamic-banner",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string"
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    }
+  }
+}
