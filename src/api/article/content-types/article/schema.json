@@ -61,11 +61,15 @@
       "mappedBy": "article"
     },
     "pdf": {
+      "type": "media",
+      "multiple": true,
+      "required": false,
       "allowedTypes": [
         "files"
-      ],
-      "type": "media",
-      "multiple": true
+      ]
+    },
+    "order": {
+      "type": "integer"
     }
   }
 }
