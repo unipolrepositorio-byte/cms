@@ -10,8 +10,8 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      DOCKER_HUB_USERNAME: ditmar
-      DOCKER_HUB_REPO: strapi-cms
+      DOCKER_HUB_USERNAME: unipolrepositorio
+      DOCKER_HUB_REPO: cms
 
     steps:
       - name: Checkout code
